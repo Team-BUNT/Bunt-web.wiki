@@ -38,7 +38,7 @@ querySnapshot.forEach((doc) => {
 import { query, where } from "firebase/firestore";
 
 /** 필터
-* doc(db, collectionID, documentID) 
+* query(collection(db, documentId), condition)
 */
 const q = query(citiesRef, where('country', 'in', ['USA', 'Japan']));
 const q = query(citiesRef, where("population", ">", 100000), orderBy("population"));
