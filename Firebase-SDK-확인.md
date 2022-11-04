@@ -34,6 +34,24 @@ const querySnapshot = await getDocs(collection(db, "users"));
 querySnapshot.forEach((doc) => {
   console.log(`${doc.id} => ${doc.data()}`);
 });
+
+import { query, where } from "firebase/firestore";
+
+/** 필터
+* doc(db, collectionID, documentID) 
+*/
+const q = query(citiesRef, where('country', 'in', ['USA', 'Japan']));
+const q = query(citiesRef, where("population", ">", 100000), orderBy("population"));
+const q1 = query(citiesRef, where("state", ">=", "CA"), where("state", "<=", "IN"));
+const q2 = query(citiesRef, where("state", "==", "CA"), where("population", ">", 1000000));
+const q = query(citiesRef, where("population", ">", 100000), orderBy("population"), limit(2));
+
+const museums = query(collectionGroup(db, 'landmarks'), where('type', '==', 'museum'));
+const querySnapshot = await getDocs(museums);
+querySnapshot.forEach((doc) => {
+    console.log(doc.id, ' => ', doc.data());
+});
+
 ```
 
 ## FireStorage
