@@ -54,6 +54,85 @@ querySnapshot.forEach((doc) => {
 
 ```
 
+### UpdateData
+
+```javascript
+import { doc, updateDoc, deleteField } from "firebase/firestore";
+
+/** update => delete
+*
+*/
+const cityRef = doc(db, 'cities', 'BJ');
+
+// Remove the 'capital' field from the document
+await updateDoc(cityRef, {
+    capital: deleteField()
+});
+
+/** update => delete
+* feature
+*/
+const washingtonRef = doc(db, "cities", "DC");
+await updateDoc(washingtonRef, {
+  capital: true
+});
+
+/** update => delete
+* 
+*/
+import { doc, updateDoc, arrayUnion, arrayRemove } from "firebase/firestore";
+
+const washingtonRef = doc(db, "cities", "DC");
+
+// Atomically add a new region to the "regions" array field.
+await updateDoc(washingtonRef, {
+    regions: arrayUnion("greater_virginia")
+});
+
+// Atomically remove a region from the "regions" array field.
+await updateDoc(washingtonRef, {
+    regions: arrayRemove("east_coast")
+});
+```
+### Add Data
+
+```javascript
+
+/** add
+* 
+*/
+import { doc, setDoc } from "firebase/firestore"; 
+
+// Add a new document in collection "cities"
+await setDoc(doc(db, "cities", "LA"), {
+  name: "Los Angeles",
+  state: "CA",
+  country: "USA"
+});
+
+import { collection, addDoc } from "firebase/firestore"; 
+
+try {
+  const docRef = await addDoc(collection(db, "users"), {
+    first: "Ada",
+    last: "Lovelace",
+    born: 1815
+  });
+  console.log("Document written with ID: ", docRef.id);
+} catch (e) {
+  console.error("Error adding document: ", e);
+}
+
+import { collection, addDoc } from "firebase/firestore"; 
+
+// Add a new document with a generated id.
+const docRef = await addDoc(collection(db, "cities"), {
+  name: "Tokyo",
+  country: "Japan"
+});
+console.log("Document written with ID: ", docRef.id);
+```
+
 ## FireStorage
 
 ### Reference
