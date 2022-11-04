@@ -1,6 +1,49 @@
 # Firebase
 
-## Reference
+- 파이어베이스는 nosql 이다.
+- 기본적으로 파이어베이스는 컬렉션(Collection) | 문서(Document) | 필드(Field) 형태를 나타내고 있다.
+
+## FireStore
+
+> _예시는 여기에서 확인할 수 있습니다 => [example](https://github.com/firebase/snippets-web/tree/36740fb2c39383621c0c0a948236e9eab8a71516/snippets/firestore-next/test-firestore)_
+
+- 모든 정보 가져오기 
+```javascript
+import { doc, getDoc } from "firebase/firestore";
+
+const docRef = doc(db, "cities", "SF");
+const docSnap = await getDoc(docRef);
+
+if (docSnap.exists()) {
+  console.log("Document data:", docSnap.data());
+} else {
+  // doc.data() will be undefined in this case
+  console.log("No such document!");
+}
+// [END get_document_modular]
+
+import { collection, getDocs } from "firebase/firestore"; 
+
+const querySnapshot = await getDocs(collection(db, "users"));
+querySnapshot.forEach((doc) => {
+  console.log(`${doc.id} => ${doc.data()}`);
+});
+```
+
+
+### Read data
+```javascript
+import { collection, getDocs } from "firebase/firestore"; 
+
+const querySnapshot = await getDocs(collection(db, "users"));
+querySnapshot.forEach((doc) => {
+  console.log(`${doc.id} => ${doc.data()}`);
+});
+```
+
+## FireStorage
+
+### Reference
 
 - 해당 storage 값에 대한 계층 구조를 확인할 수 있습니다.
 ```javascript
@@ -28,5 +71,3 @@ const name = spaceRef.name;
 // Points to 'images'
 const imagesRefAgain = spaceRef.parent;
 ```
-
-## 
