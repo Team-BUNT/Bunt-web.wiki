@@ -123,8 +123,6 @@ try {
   console.error("Error adding document: ", e);
 }
 
-import { collection, addDoc } from "firebase/firestore"; 
-
 // Add a new document with a generated id.
 const docRef = await addDoc(collection(db, "cities"), {
   name: "Tokyo",
