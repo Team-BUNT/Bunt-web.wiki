@@ -11,19 +11,25 @@
 ```javascript
 import { doc, getDoc } from "firebase/firestore";
 
-const docRef = doc(db, "cities", "SF");
+/** 해당하는 필드값 바로 가져오기
+* doc(db, collectionID, documentID) 
+*/
+const docRef = doc(db, "cities", "SF"); 
 const docSnap = await getDoc(docRef);
 
 if (docSnap.exists()) {
   console.log("Document data:", docSnap.data());
 } else {
-  // doc.data() will be undefined in this case
+  // doc.data()가 없는 상황 ( 데이터가 없는 상황 ) 
   console.log("No such document!");
 }
-// [END get_document_modular]
+
 
 import { collection, getDocs } from "firebase/firestore"; 
 
+/** 해당하는 문서들 모두 가져오기 
+* getDocs(collection(db, collectionID)) 
+*/
 const querySnapshot = await getDocs(collection(db, "users"));
 querySnapshot.forEach((doc) => {
   console.log(`${doc.id} => ${doc.data()}`);
