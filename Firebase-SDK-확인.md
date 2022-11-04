@@ -7,7 +7,7 @@
 
 > _예시는 여기에서 확인할 수 있습니다 => [example](https://github.com/firebase/snippets-web/tree/36740fb2c39383621c0c0a948236e9eab8a71516/snippets/firestore-next/test-firestore)_
 
-- 모든 정보 가져오기 
+### ReadData
 ```javascript
 import { doc, getDoc } from "firebase/firestore";
 
@@ -30,17 +30,6 @@ import { collection, getDocs } from "firebase/firestore";
 /** 해당하는 문서들 모두 가져오기 
 * getDocs(collection(db, collectionID)) 
 */
-const querySnapshot = await getDocs(collection(db, "users"));
-querySnapshot.forEach((doc) => {
-  console.log(`${doc.id} => ${doc.data()}`);
-});
-```
-
-
-### Read data
-```javascript
-import { collection, getDocs } from "firebase/firestore"; 
-
 const querySnapshot = await getDocs(collection(db, "users"));
 querySnapshot.forEach((doc) => {
   console.log(`${doc.id} => ${doc.data()}`);
